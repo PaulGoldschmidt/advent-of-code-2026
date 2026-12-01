@@ -1,2 +1,16 @@
-# advent-of-code-2026
-Fun with the advent of code 2026
+# Advent of Code 2026
+This is my repo of the solution (attempts) for the advent of code 2026.
+Last year, I spoilered to use another _exotic_ language, but _another_ already was not that true last year by using C. So, a) because I don't have a lot of spare time this year and b) because that with the help of AI-Agents my semantics besides Python and C aren't really in a good shape, I decided to once again use **C** as my language of choice for this year.Binaries were compiled on an M3 Pro MacOS w/ Tahoe 27.2.1.
+
+## Repo Structure
+This repo contains, as you can see, every day from Day 1 to Day 12 as a folder. In each folder is a `decoder.c` and a `decoder-{*specific-task*}.c`. The first part of the puzzle is always the `decoder.c`, the specified task is it's own program that can be run without any dependencies against `decoder.c`.
+
+The solution always use system-level base dependencies.
+They will not be the fastest, most ideal nor the cleanest solution.
+
+> [!TIP]
+> Use your own `input.txt`-files to have correct solutions for your scenario.
+
+## Solutions with my given input files
+
+### [Day 1: Dusty Shed](day-1-dusty-shed)
