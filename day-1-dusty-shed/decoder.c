@@ -25,6 +25,18 @@ int main() {
     }
     fclose(file);
 
+    long long product = 1; //can get too big for int (LLONG_MAX can go upto 9,223,372,036,854,775,807, lol)
+    for (int k = 0; k < 3; k++) {
+        // find the most common id
+        int best = 0;
+        for (int i = 1; i < n; i++) {
+            if (counts[i] > counts[best]) best = i;
+        }
+        product *= ids[best];
+        // don't pick it again plss
+        counts[best] = -1;
+    }
+
     printf("password: %lld\n", product);
     return 0;
 }
