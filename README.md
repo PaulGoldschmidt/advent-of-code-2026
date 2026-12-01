@@ -14,3 +14,5 @@ They will not be the fastest, most ideal nor the cleanest solution.
 ## Solutions with my given input files
 
 ### [Day 1: Dusty Shed](day-1-dusty-shed)
+1. answer: 239018234
+2. answer pt. 2: 136246968
