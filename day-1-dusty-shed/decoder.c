@@ -11,6 +11,7 @@ int main() {
     while (fgets(line, sizeof(line), file)) {
         if (line[0] == '\n') continue; //skip empty lines (not in there, I checked, but just in case)
         int id = atoi(line);
+        // look for the id in the list
         int i = 0;
         while (i < n && ids[i] != id) {
             i++;
