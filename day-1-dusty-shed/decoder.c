@@ -9,6 +9,7 @@ int main() {
     int n = 0;        // number of different ids
     char line[256];   // buffer
     while (fgets(line, sizeof(line), file)) {
+        if (line[0] == '\n') continue; //skip empty lines (not in there, I checked, but just in case)
         int id = atoi(line);
         int i = 0;
         while (i < n && ids[i] != id) {
