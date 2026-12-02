@@ -22,6 +22,19 @@ int main() {
     }
 
     fclose(file);
+
+    while (left > 0) {
+        // try the furthest distance first
+        for (int distance = 6; distance >= 1; distance--) {
+            if (counts[target] > 0) {
+                counts[target]--;
+                left--;
+                total += distance;
+                position = target;
+                break;
+            }
+        }
+    }
     printf("password: %d\n", total);
     return 0;
 }
