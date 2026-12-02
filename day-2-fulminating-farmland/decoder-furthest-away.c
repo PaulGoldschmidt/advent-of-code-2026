@@ -29,6 +29,7 @@ int main() {
         for (int distance = 6; distance >= 1; distance--) {
             int target = (position + distance) % 6;
             if (counts[target] > 0) {
+                // use this instruction
                 counts[target]--;
                 left--;
                 total += distance;
