@@ -5,21 +5,19 @@
 int main() {
     FILE *file = fopen("input.txt", "r");
     char colors[] = "roygbv"; // repeating pattern
-    int position = 0; // start at red
+    int counts[6] = {0}; //how often each color is in the program
+    int left = 0; //instructiones left to use
     int total = 0; // distance traveled
     char line[256]; // buffer
-    while (fgets(line, sizeof(line), file)) {
+    while (fgets(line, line, file)) {
         for (int i = 0; line[i] != '\0'; i++) {
             // find the color in the pattern
-            int target = -1;
             for (int c = 0; c < 6; c++) {
-                if (colors[c] == line[i]) target = c;
+                if (colors[c] == line[i]) {
+                    counts[c]++;
+                    left++;
+                }
             }
-            if (target == -1) continue; //skip newline
-            int distance = (target - position) % 6;
-            if (distance <= 0) distance += 6;
-            total += distance;
-            position = target;
         }
     }
 
