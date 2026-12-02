@@ -10,7 +10,7 @@ int main() {
     char line[256]; // buffer
     while (fgets(line, sizeof(line), file)) {
         for (int i = 0; line[i] != '\0'; i++) {
-            // find the color in the patten
+            // find the color in the pattern
             int target = -1;
             for (int c = 0; c < 6; c++) {
                 if (colors[c] == line[i]) target = c;
