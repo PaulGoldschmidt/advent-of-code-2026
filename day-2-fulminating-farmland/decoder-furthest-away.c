@@ -8,6 +8,7 @@ int main() {
     int counts[6] = {0}; //how often each color is in the program
     int left = 0; //instructiones left to use
     int total = 0; // distance traveled
+    int position = 0; //start at red
     char line[256]; // buffer
     while (fgets(line, line, file)) {
         for (int i = 0; line[i] != '\0'; i++) {
