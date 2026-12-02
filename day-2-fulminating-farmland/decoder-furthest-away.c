@@ -10,7 +10,7 @@ int main() {
     int total = 0; // distance traveled
     int position = 0; //start at red
     char line[256]; // buffer
-    while (fgets(line, line, file)) {
+    while (fgets(line, sizeof(line), file)) {
         for (int i = 0; line[i] != '\0'; i++) {
             // find the color in the pattern
             for (int c = 0; c < 6; c++) {
