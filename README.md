@@ -16,3 +16,7 @@ They will not be the fastest, most ideal nor the cleanest solution.
 ### [Day 1: Dusty Shed](day-1-dusty-shed)
 1. answer: 239018234
 2. answer pt. 2: 136246968
+
+### [Day 2: Fulminating Farmland](day-2-fulminating-farmland)
+1. answer: 3585
+2. answer pt. 2: 5977
