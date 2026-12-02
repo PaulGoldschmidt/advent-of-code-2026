@@ -15,6 +15,7 @@ int main() {
             for (int c = 0; c < 6; c++) {
                 if (colors[c] == line[i]) target = c;
             }
+            if (target == -1) continue; //skip newline
             int distance = (target - position) % 6;
             if (distance <= 0) distance += 6;
             total += distance;
