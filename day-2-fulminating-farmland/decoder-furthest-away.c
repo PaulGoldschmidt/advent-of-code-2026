@@ -26,6 +26,7 @@ int main() {
     while (left > 0) {
         // try the furthest distance first
         for (int distance = 6; distance >= 1; distance--) {
+            int target = (position + distance) % 6;
             if (counts[target] > 0) {
                 counts[target]--;
                 left--;
