@@ -22,10 +22,10 @@ int main() {
         cols++;
     }
 
-    int square_count = 0; // how many squeres were found
+    int square_count = 0; // how many squares were found
     for (int r = 0; r < rows; r++) {
         for (int c = 0; c < cols; c++) {
-            if (grid[r][c] != '#') continue; // top left corner must be a tree.
+            if (grid[r][c] != '#') continue; // top left corner must be a tree
             // try every size that still fits
             for (int size = 1; r + size < rows && c + size < cols; size++) {
                 if (grid[r][c + size] == '#' &&
