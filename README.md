@@ -20,3 +20,7 @@ They will not be the fastest, most ideal nor the cleanest solution.
 ### [Day 2: Fulminating Farmland](day-2-fulminating-farmland)
 1. answer: 3585
 2. answer pt. 2: 5977
+
+### [Day 3: Foggy Forest](day-3-foggy-forest)
+1. answer: 290
+2. answer pt. 2: 1115
