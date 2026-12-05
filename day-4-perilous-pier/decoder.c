@@ -6,9 +6,11 @@
 
 int main() {
     FILE *file = fopen("input.txt", "r");
-
+    int total = 0; // instructions needed for all barcodes
+    char line[4096]; // buffer (larger then previously)
+    char pattern[4096]; // instructions for the printer
+    
     fclose(file);
-
 
     printf("password: %d\n", 0);
     return 0;
