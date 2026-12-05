@@ -14,6 +14,27 @@ int main() {
         while (line[length] != '\0' && line[length] != '\n' && line[length] != '\r') {
             length++;
         }
+        if (length == 0) continue;
+        for (int size = 1; size <= length; size++) {
+            for (int i = 0; i < size; i++) {
+                pattern[i] = '?';
+            }
+            int fits = 1;
+            for (int i = 0; i < length; i++) {
+                if (line[i] == '?') continue;
+                int p = i % size;
+                if (pattern[p] == '?') {
+                    pattern[p] = line[i];
+                } else if (pattern[p] != line[i]) {
+                    fits = 0;
+                    break;
+                }
+            }
+            if (fits) {
+                total += size;
+                break;
+            }
+        }
     }
  
     fclose(file);
