@@ -11,13 +11,13 @@ int main() {
     char pattern[4096]; // instructions for the printer
     while (fgets(line, sizeof(line), file)) {
         int length = 0;
-        while (line[length] != '\0') {
+        while (line[length] != '\0' && line[length] != '\n' && line[length] != '\r') {
             length++;
         }
     }
-
+ 
     fclose(file);
 
-    printf("password: %d\n", 0);
+    printf("password: %d\n", total);
     return 0;
 }
