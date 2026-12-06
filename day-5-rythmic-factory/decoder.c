@@ -53,12 +53,57 @@ long long press(long long value, char *button) {
 
 int main() {
     FILE *file = fopen("input.txt", "r");
-    int total = 0; // instructions needed for all barcodes
-    char line[4096]; // buffer (larger then previously)
-    char pattern[4096]; // instructions for the printer
-    
+    char buttons[100][32]; // text inside the [ ] of each button
+    int button_count = 0; // number of buttons
+    char line[4096]; // fifth buffer already this december
+    while (fgets(line, sizeof(line), file)) {
+        int i = 0;
+        while (line[i] != '\0') {
+            if (line[i] == '[') {
+                int length = 0;
+                i++;
+                while (line[i] != ']' && line[i] != '\0') {
+                    buttons[button_count][length] = line[i];
+                    length++;
+                    i++;
+                }
+                buttons[button_count][length] = '\0';
+                button_count++;
+            } else {
+                i++;
+            }
+        }
+    }
     fclose(file);
 
-    printf("password: %d\n", total);
+    static long long seen[1000000]; // different numbers reached so far
+    int seen_count = 1; //the screen starts at 0
+    seen[0] = 0;
+    int start = 0; / /first number found in the last round
+    for (int round = 0; round < 3; round++) {
+        int end = seen_count;
+        for (int s = start; s < end; s++) {
+            for (int b = 0; b < button_count; b++) {
+                long long value = press(seen[s], buttons[b]);
+                int i = 0;
+                while (i < seen_count && seen[i] != value) {
+                    i++;
+                }
+                if (i == seen_count) {
+                    // new number
+                    seen[seen_count] = value;
+                    seen_count++;
+                }
+            }
+        }
+        start = end;
+    }
+
+    long long sum = 0; // could get too big for int
+    for (int i = 0; i < seen_count; i++) {
+        sum += seen[i];
+    }
+
+    printf("password: %lld\n", sum);
     return 0;
 }
