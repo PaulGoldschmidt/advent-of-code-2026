@@ -24,3 +24,11 @@ They will not be the fastest, most ideal nor the cleanest solution.
 ### [Day 3: Foggy Forest](day-3-foggy-forest)
 1. answer: 290
 2. answer pt. 2: 1115
+
+### [Day 4: Foggy Forest](day-4-perilous-pier)
+1. answer: 8221
+2. answer: TBD
+
+### [Day 5: Rythmic Factory](day-3-rythmic-factory)
+1. answer: 17952
+2. answer pt. 2: 41269647
