@@ -5,6 +5,11 @@
 #include <string.h>
 
 int main() {
+    int x1 = 47, y1 = 30;
+    int x2 = 29, y2 = 59;
+    int x3 = 56, y3 = 35;
+    int wanted = 2026;
+
     FILE *file = fopen("input.txt", "r");
     static int neighbors[1000000][4]; //the lights each light is connected to
     static int degree[1000000]; //how many wires each light has
