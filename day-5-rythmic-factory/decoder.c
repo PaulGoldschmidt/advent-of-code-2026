@@ -79,7 +79,7 @@ int main() {
     static long long seen[1000000]; // different numbers reached so far
     int seen_count = 1; //the screen starts at 0
     seen[0] = 0;
-    int start = 0; / /first number found in the last round
+    int start = 0; //first number found in the last round
     for (int round = 0; round < 3; round++) {
         int end = seen_count;
         for (int s = start; s < end; s++) {
