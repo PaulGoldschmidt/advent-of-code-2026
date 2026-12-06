@@ -72,16 +72,54 @@ int main() {
         }
     }
 
-    int middle = 0;     // the middle is equally far from all four corners
-    for (int i = 0; i <= max_id; i++) {
-        if (degree[i] == 0) continue; //no light with this id
-        if (dist[0][i] == dist[1][i] &&
-            dist[1][i] == dist[2][i] &&
-            dist[2][i] == dist[3][i]) {
-            middle = i;
+    // pick a corner next to corner 0, not the opposite one
+    int b = 1;
+    for (int k = 2; k < 4; k++) {
+        if (dist[0][corners[k]] < dist[0][corners[b]]) b = k;
+    }
+    int side = dist[0][corners[b]]; //length of one side of the grid
+
+    // row and column of the four lights we care about
+    int lights[4] = {1, 2, 3, wanted};
+    int row[4];
+    int col[4];
+    for (int i = 0; i < 4; i++) {
+        int da = dist[0][lights[i]];
+        int db = dist[b][lights[i]];
+        // corner 0 is at row 0, column 0 and corner b at row 0, last column
+        row[i] = (da + db - side) / 2;
+        col[i] = (da - db + side) / 2;
+    }
+    // measure everything from light 1
+    for (int i = 1; i < 4; i++) {
+        row[i] -= row[0];
+        col[i] -= col[0];
+    }
+
+    // try all 8 ways to flip and rotate the grid
+    int found = 0;
+    for (int swap = 0; swap < 2; swap++) {
+        for (int sx = -1; sx <= 1; sx += 2) {
+            for (int sy = -1; sy <= 1; sy += 2) {
+                int x[4];
+                int y[4];
+                for (int i = 1; i < 4; i++) {
+                    if (swap) {
+                        x[i] = x1 + sx * col[i];
+                        y[i] = y1 + sy * row[i];
+                    } else {
+                        x[i] = x1 + sx * row[i];
+                        y[i] = y1 + sy * col[i];
+                    }
+                }
+                // lights 2 and 3 must land in the right place
+                if (x[1] == x2 && y[1] == y2 && x[2] == x3 && y[2] == y3) {
+                    printf("password: %d,%d\n", x[3], y[3]);
+                    found = 1;
+                }
+            }
         }
     }
 
-    printf("password: %d\n", middle);
     return 0;
 }
