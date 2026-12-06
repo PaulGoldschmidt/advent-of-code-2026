@@ -30,8 +30,8 @@ int main() {
                 neighbors[other][degree[other]] = id;
                 degree[other]++;
             }
-            if (id < max_id) max_id = id;
-            if (other < max_id) max_id = other;
+            if (id > max_id) max_id = id;
+            if (other > max_id) max_id = other;
             token = strtok(NULL, ",\r\n");
         }
     }
