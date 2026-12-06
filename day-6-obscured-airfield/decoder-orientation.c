@@ -120,6 +120,7 @@ int main() {
             }
         }
     }
+    if (!found) printf("this not good\n");
 
     return 0;
 }
