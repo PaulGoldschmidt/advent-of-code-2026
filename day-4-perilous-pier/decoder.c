@@ -1,4 +1,4 @@
-// By Paul G, written in LH07 HAM -> FRA / 2026-12-05
+// By Paul G, written on LH07 HAM -> FRA / 2026-12-05
 
 #include <stdio.h>
 #include <stdlib.h>
