@@ -76,32 +76,25 @@ int main() {
     }
     fclose(file);
 
-    static long long seen[1000000]; // different numbers reached so far
-    int seen_count = 1; //the screen starts at 0
-    seen[0] = 0;
-    int start = 0; //first number found in the last round
-    for (int round = 0; round < 3; round++) {
-        int end = seen_count;
-        for (int s = start; s < end; s++) {
-            for (int b = 0; b < button_count; b++) {
-                long long value = press(seen[s], buttons[b]);
-                int i = 0;
-                while (i < seen_count && seen[i] != value) {
-                    i++;
-                }
-                if (i == seen_count) {
-                    // new number
-                    seen[seen_count] = value;
-                    seen_count++;
-                }
-            }
+    int reached[10000] = {0};
+    int queue[10000];
+    int queue_count = 1;
+    queue[0] = 0;
+    reached[0] = 1;
+    for (int q = 0; q < queue_count; q++) {
+        for (int b = 0; b < button_count; b++) {
+            long long value = press(queue[q], buttons[b]);
+            if (value > 9999) continue; //more than four digits, button does nothing
+            if (reached[value]) continue; //already known
+            reached[value] = 1;
+            queue[queue_count] = value;
+            queue_count++;
         }
-        start = end;
     }
 
-    long long sum = 0; // could get too big for int
-    for (int i = 0; i < seen_count; i++) {
-        sum += seen[i];
+    int sum = 0;
+    for (int i = 0; i < 10000; i++) {
+        if (reached[i]) sum += i;
     }
 
     printf("password: %lld\n", sum);
