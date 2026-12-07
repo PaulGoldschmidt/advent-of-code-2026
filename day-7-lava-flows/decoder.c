@@ -54,6 +54,28 @@ int main() {
     }
     fclose(file);
 
-    printf("password: %d\n", 0);
+    int shovel = find("SHOVEL");
+    int changed = 1;
+    while (!known[shovel] && changed) {
+        changed = 0;
+        for (int i = 0; i < count; i++) {
+            if (known[i]) continue;
+            if (kind[i] == 1 && known[first[i]]) {
+                x[i] = x[first[i]] + dx[i];
+                y[i] = y[first[i]] + dy[i];
+                known[i] = 1;
+                changed = 1;
+            }
+            if (kind[i] == 2 && known[first[i]] && known[second[i]]) {
+                x[i] = (x[first[i]] + x[second[i]]) / 2;
+                y[i] = (y[first[i]] + y[second[i]]) / 2;
+                known[i] = 1;
+                changed = 1;
+            }
+        }
+    }
+
+    if (!known[shovel]) printf("shovel not found\n");
+    printf("password: %.10g,%.10g\n", x[shovel], y[shovel]);
     return 0;
 }
