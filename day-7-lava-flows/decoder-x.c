@@ -20,6 +20,7 @@ int find(char *name) {
 int main() {
     FILE *file = fopen("input.txt", "r");
     static int kind[100000]; //1 = from, 2 = between
+    static int target[100000];
     static int first[100000];
     static int second[100000];
     static int dx[100000];
@@ -27,6 +28,7 @@ int main() {
     static int known[100000];
     static double x[100000];
     static double y[100000];
+    int lines = 0;
     char line[256];
     char name[32];
     char a[32];
@@ -40,42 +42,68 @@ int main() {
             y[i] = n2;
             known[i] = 1;
         } else if (sscanf(line, "%31s is %d,%d from %31s", name, &n1, &n2, a) == 4) {
-            int i = find(name);
-            kind[i] = 1;
-            dx[i] = n1;
-            dy[i] = n2;
-            first[i] = find(a);
+            kind[lines] = 1;
+            target[lines] = find(name);
+            first[lines] = find(a);
+            dx[lines] = n1;
+            dy[lines] = n2;
+            lines++;
         } else if (sscanf(line, "%31s is between %31s and %31s", name, a, b) == 3) {
-            int i = find(name);
-            kind[i] = 2;
-            first[i] = find(a);
-            second[i] = find(b);
+            kind[lines] = 2;
+            target[lines] = find(name);
+            first[lines] = find(a);
+            second[lines] = find(b);
+            lines++;
         }
     }
     fclose(file);
 
-    int shovel = find("SHOVEL");
+    int wanted = find("X");
     int changed = 1;
-    while (!known[shovel] && changed) {
+    while (!known[wanted] && changed) {
         changed = 0;
-        for (int i = 0; i < count; i++) {
-            if (known[i]) continue;
-            if (kind[i] == 1 && known[first[i]]) {
-                x[i] = x[first[i]] + dx[i];
-                y[i] = y[first[i]] + dy[i];
-                known[i] = 1;
-                changed = 1;
+        for (int i = 0; i < lines; i++) {
+            int t = target[i];
+            int f = first[i];
+            int s = second[i];
+            if (kind[i] == 1) {
+                if (known[f] && !known[t]) {
+                    x[t] = x[f] + dx[i];
+                    y[t] = y[f] + dy[i];
+                    known[t] = 1;
+                    changed = 1;
+                } else if (known[t] && !known[f]) {
+                    // backwards
+                    x[f] = x[t] - dx[i];
+                    y[f] = y[t] - dy[i];
+                    known[f] = 1;
+                    changed = 1;
+                }
             }
-            if (kind[i] == 2 && known[first[i]] && known[second[i]]) {
-                x[i] = (x[first[i]] + x[second[i]]) / 2;
-                y[i] = (y[first[i]] + y[second[i]]) / 2;
-                known[i] = 1;
-                changed = 1;
+            if (kind[i] == 2) {
+                if (known[f] && known[s] && !known[t]) {
+                    x[t] = (x[f] + x[s]) / 2;
+                    y[t] = (y[f] + y[s]) / 2;
+                    known[t] = 1;
+                    changed = 1;
+                } else if (known[t] && known[f] && !known[s]) {
+                    // backwards
+                    x[s] = 2 * x[t] - x[f];
+                    y[s] = 2 * y[t] - y[f];
+                    known[s] = 1;
+                    changed = 1;
+                } else if (known[t] && known[s] && !known[f]) {
+                    // backwards
+                    x[f] = 2 * x[t] - x[s];
+                    y[f] = 2 * y[t] - y[s];
+                    known[f] = 1;
+                    changed = 1;
+                }
             }
         }
     }
 
-    if (!known[shovel]) printf("shovel not found\n");
-    printf("password: %.10g,%.10g\n", x[shovel], y[shovel]);
+    if (!known[wanted]) printf("X not found\n");
+    printf("password: %.10g,%.10g\n", x[wanted], y[wanted]);
     return 0;
 }
